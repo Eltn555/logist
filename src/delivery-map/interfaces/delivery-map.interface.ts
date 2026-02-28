@@ -5,17 +5,9 @@ export interface Order {
   status: string;
   date: string;
   time: string;
-  name: string;
-  phone: string;
-}
-
-export interface Location {
-  coordinate: [number, number];
-  title: string;
-  id: string;
-  status: string;
-  date: string;
-  time: string;
+  client: string;
+  reciever: string;
+  product: string;
 }
 
 export interface LocationsResponse {
@@ -24,6 +16,9 @@ export interface LocationsResponse {
   status: string;
   time: string;
   count: number;
+  allDeliveries: number;
+  allCompletedDeliveries: number;
+  allIncompleteDeliveries: number;
   locations: Order[];
 }
 

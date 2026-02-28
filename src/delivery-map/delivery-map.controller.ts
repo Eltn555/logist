@@ -20,4 +20,9 @@ export class DeliveryMapController {
   getLocations(@Query() dto: GetLocationsDto) {
     return this.deliveryMapService.getLocations(dto);
   }
+
+  @Get('google-sheets')
+  getGoogleSheetsTable() {
+    return this.deliveryMapService.getGoogleSheetsTable();
+  }
 }
