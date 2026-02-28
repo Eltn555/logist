@@ -6,7 +6,6 @@ import dayjs from 'dayjs';
 export class GetLocationsDto {
   @IsOptional()
   @IsDateString()
-  @Transform(({ value }) => value ? dayjs(value).format('YYYY-MM-DD') : undefined)
   date?: string;
 
   @IsOptional()

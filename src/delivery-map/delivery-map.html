@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leto - Delivery items</title>
-    <script src="https://api-maps.yandex.ru/2.1/?apikey=&lang=ru_RU" type="text/javascript"></script>
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=__YANDEX_MAPS_API_KEY__&lang=ru_RU" type="text/javascript"></script>
     <style>
         * {
             margin: 0;
@@ -19,7 +19,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 15px;
         }
 
         .container {
@@ -113,7 +113,7 @@
 
         #map {
             width: 100%;
-            max-height: 90vh;
+            max-height: 85vh;
             aspect-ratio: 16 / 9;
             border-radius: 10px;
         }
@@ -121,8 +121,8 @@
         .delivery-map {
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            padding: 30px 20px;
+            gap: 15px;
+            padding: 15px;
         }
 
         .search-container {
@@ -131,7 +131,7 @@
             flex-wrap: wrap;
             align-items: flex-end;
             gap: 15px;
-            padding: 25px;
+            padding: 15px;
             border-radius: 15px;
             background: white;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -218,7 +218,7 @@
             display: flex;
             align-items: flex-end;
             cursor: default;
-            padding: 0;
+            padding: 8px;
         }
 
         .button-wrapper:hover {
@@ -293,6 +293,16 @@
     </div>
 
     <div class="container map-container">
+        <!-- Loading indicator -->
+        <div id="loading" style="display: none; text-align: center; padding: 20px; height: 85vh;">
+            <p style="font-size: 18px; color: #764ba2;">⏳ Загрузка данных...</p>
+        </div>
+        
+        <!-- Message container -->
+        <div id="message" style="display: none; text-align: center; padding: 20px; height: 85vh;">
+            <p id="message-text" style="font-size: 18px; color: #666;"></p>
+        </div>
+        
         <!-- Yandex map -->
         <div id="map"></div>
     </div>
@@ -300,6 +310,13 @@
     <script>
         // Make input divs clickable to open inputs
         document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            document.getElementById('delivery-date').value = `${year}-${month}-${day}`;
+
             // Make date input div clickable
             const dateInputDiv = document.querySelector('#delivery-date').closest('.input-data');
             dateInputDiv.addEventListener('click', function(e) {
@@ -331,13 +348,40 @@
 
         let yandexMap = null; // Store map instance globally
 
+        // Show/hide loading indicator
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+            document.getElementById('map').style.display = show ? 'none' : 'block';
+            document.getElementById('message').style.display = 'none';
+        }
+
+        // Show message
+        function showMessage(text) {
+            document.getElementById('message-text').textContent = text;
+            document.getElementById('message').style.display = 'block';
+            document.getElementById('map').style.display = 'none';
+            document.getElementById('loading').style.display = 'none';
+        }
+
         // Initialize map function
         function initializeMap(locations) {
             ymaps.ready(function() {
                 // Clear existing map if it exists
                 if (yandexMap) {
                     yandexMap.destroy();
+                    yandexMap = null;
                 }
+
+                // Check if there are locations to display
+                if (!locations || locations.length === 0) {
+                    console.log('No locations to display');
+                    showMessage('📭 Нет доставок для выбранных параметров');
+                    return;
+                }
+
+                // Show map container
+                document.getElementById('map').style.display = 'block';
+                document.getElementById('message').style.display = 'none';
 
                 // Initialize map centered on Tashkent
                 yandexMap = new ymaps.Map('map', {
@@ -345,12 +389,6 @@
                     zoom: 11,
                     controls: ['zoomControl', 'fullscreenControl', 'geolocationControl']
                 });
-
-                // Check if there are locations to display
-                if (!locations || locations.length === 0) {
-                    console.log('No locations to display');
-                    return;
-                }
 
                 // Add placemarks for each location
                 locations.forEach(function(location) {
@@ -371,7 +409,7 @@
                     yandexMap.geoObjects.add(placemark);
                 });
 
-                // Auto-fit map to show all placemarks if there are any
+                // Auto-fit map to show all placemarks
                 if (yandexMap.geoObjects.getLength() > 0) {
                     yandexMap.setBounds(yandexMap.geoObjects.getBounds(), {
                         checkZoomRange: true,
@@ -393,17 +431,43 @@
             if (time) params.append('time', time);
             params.append('status', status);
 
+            // Show loading indicator
+            showLoading(true);
+
             try {
-                const response = await fetch('/delivery-map/locations?' + params.toString());
+                // Add timeout to fetch request
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+
+                const response = await fetch('/delivery-map/locations?' + params.toString(), {
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
                 const data = await response.json();
                 
                 console.log('Fetched locations:', data);
+                
+                // Hide loading
+                showLoading(false);
                 
                 // Initialize map with fetched locations
                 initializeMap(data.locations);
             } catch (error) {
                 console.error('Error fetching locations:', error);
-                alert('Ошибка при загрузке данных. Проверьте консоль для деталей.');
+                
+                showLoading(false);
+                
+                if (error.name === 'AbortError') {
+                    showMessage('⏰ Превышено время ожидания. Проверьте подключение к интернету.');
+                } else {
+                    showMessage('❌ Ошибка при загрузке данных. Попробуйте еще раз.');
+                }
             }
         }
 
