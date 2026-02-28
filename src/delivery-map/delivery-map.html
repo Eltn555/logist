@@ -250,23 +250,31 @@
         <div class="input-data">
             <label for="delivery-time">Время доставки:</label>
             <select id="delivery-time" name="delivery-time">
-                <option value="">Все время</option>
-                <option value="8-9">08:00-09:00</option>
-                <option value="9-10">09:00-10:00</option>
-                <option value="10-11">10:00-11:00</option>
-                <option value="11-12">11:00-12:00</option>
-                <option value="12-13">12:00-13:00</option>
-                <option value="13-14">13:00-14:00</option>
-                <option value="14-15">14:00-15:00</option>
-                <option value="15-16">15:00-16:00</option>
-                <option value="16-17">16:00-17:00</option>
-                <option value="17-18">17:00-18:00</option>
-                <option value="18-19">18:00-19:00</option>
-                <option value="19-20">19:00-20:00</option>
-                <option value="20-21">20:00-21:00</option>
-                <option value="21-22">21:00-22:00</option>
-                <option value="22-23">22:00-23:00</option>
-                <option value="23-00">23:00-00:00</option>
+                <option value="all" selected>Все время</option>
+                <option value="00:00-01:00">00:00-01:00</option>
+                <option value="01:00-02:00">01:00-02:00</option>
+                <option value="02:00-03:00">02:00-03:00</option>
+                <option value="03:00-04:00">03:00-04:00</option>
+                <option value="04:00-05:00">04:00-05:00</option>
+                <option value="05:00-06:00">05:00-06:00</option>
+                <option value="06:00-07:00">06:00-07:00</option>
+                <option value="07:00-08:00">07:00-08:00</option>
+                <option value="08:00-09:00">08:00-09:00</option>
+                <option value="09:00-10:00">09:00-10:00</option>
+                <option value="10:00-11:00">10:00-11:00</option>
+                <option value="11:00-12:00">11:00-12:00</option>
+                <option value="12:00-13:00">12:00-13:00</option>
+                <option value="13:00-14:00">13:00-14:00</option>
+                <option value="14:00-15:00">14:00-15:00</option>
+                <option value="15:00-16:00">15:00-16:00</option>
+                <option value="16:00-17:00">16:00-17:00</option>
+                <option value="17:00-18:00">17:00-18:00</option>
+                <option value="18:00-19:00">18:00-19:00</option>
+                <option value="19:00-20:00">19:00-20:00</option>
+                <option value="20:00-21:00">20:00-21:00</option>
+                <option value="21:00-22:00">21:00-22:00</option>
+                <option value="22:00-23:00">22:00-23:00</option>
+                <option value="23:00-00:00">23:00-00:00</option>
             </select>
         </div>
 
@@ -321,492 +329,91 @@
             });
         });
 
-        let coordinates = [
-            {
-                coordinate: [41.3316, 69.5984],
-                title: 'Yunusobod',
-                id: 'L001'
-            },
-            {
-                coordinate: [41.3698, 69.6047],
-                title: 'Chilonzor',
-                id: 'L002'
-            },
-            {
-                coordinate: [41.3861, 69.2389],
-                title: 'Olmazor',
-                id: 'L003'
-            },
-            {
-                coordinate: [41.3947, 69.2361],
-                title: 'Uchtepa',
-                id: 'L004'
-            },
-            {
-                coordinate: [41.3425, 69.2850],
-                title: 'Chilonzor - 2',
-                id: 'L005'
-            },
-            {
-                coordinate: [41.3550, 69.2920],
-                title: 'Chilonzor - 3',
-                id: 'L006'
-            },
-            {
-                coordinate: [41.3280, 69.2780],
-                title: 'Chilonzor - 4',
-                id: 'L007'
-            },
-            {
-                coordinate: [41.3390, 69.2650],
-                title: 'Chilonzor - 5',
-                id: 'L008'
-            },
-            {
-                coordinate: [41.3150, 69.2445],
-                title: 'Chilonzor - 6',
-                id: 'L009'
-            },
-            {
-                coordinate: [41.3620, 69.3350],
-                title: 'Shaykhontohur - 1',
-                id: 'L010'
-            },
-            {
-                coordinate: [41.3720, 69.3180],
-                title: 'Shaykhontohur - 2',
-                id: 'L011'
-            },
-            {
-                coordinate: [41.3580, 69.3250],
-                title: 'Shaykhontohur - 3',
-                id: 'L012'
-            },
-            {
-                coordinate: [41.3650, 69.3450],
-                title: 'Shaykhontohur - 4',
-                id: 'L013'
-            },
-            {
-                coordinate: [41.3480, 69.3120],
-                title: 'Shaykhontohur - 5',
-                id: 'L014'
-            },
-            {
-                coordinate: [41.3280, 69.3890],
-                title: 'Mirobod - 1',
-                id: 'L015'
-            },
-            {
-                coordinate: [41.3180, 69.3650],
-                title: 'Mirobod - 2',
-                id: 'L016'
-            },
-            {
-                coordinate: [41.3350, 69.3780],
-                title: 'Mirobod - 3',
-                id: 'L017'
-            },
-            {
-                coordinate: [41.3120, 69.3920],
-                title: 'Mirobod - 4',
-                id: 'L018'
-            },
-            {
-                coordinate: [41.3230, 69.3550],
-                title: 'Mirobod - 5',
-                id: 'L019'
-            },
-            {
-                coordinate: [41.2980, 69.3450],
-                title: 'Yakkasaray - 1',
-                id: 'L020'
-            },
-            {
-                coordinate: [41.2880, 69.3280],
-                title: 'Yakkasaray - 2',
-                id: 'L021'
-            },
-            {
-                coordinate: [41.3050, 69.3350],
-                title: 'Yakkasaray - 3',
-                id: 'L022'
-            },
-            {
-                coordinate: [41.2920, 69.3620],
-                title: 'Yakkasaray - 4',
-                id: 'L023'
-            },
-            {
-                coordinate: [41.3100, 69.3720],
-                title: 'Yakkasaray - 5',
-                id: 'L024'
-            },
-            {
-                coordinate: [41.2650, 69.2950],
-                title: 'Bektemir - 1',
-                id: 'L025'
-            },
-            {
-                coordinate: [41.2550, 69.3120],
-                title: 'Bektemir - 2',
-                id: 'L026'
-            },
-            {
-                coordinate: [41.2720, 69.2880],
-                title: 'Bektemir - 3',
-                id: 'L027'
-            },
-            {
-                coordinate: [41.2480, 69.2750],
-                title: 'Bektemir - 4',
-                id: 'L028'
-            },
-            {
-                coordinate: [41.2580, 69.2850],
-                title: 'Bektemir - 5',
-                id: 'L029'
-            },
-            {
-                coordinate: [41.2280, 69.2250],
-                title: 'Sergeli - 1',
-                id: 'L030'
-            },
-            {
-                coordinate: [41.2350, 69.2420],
-                title: 'Sergeli - 2',
-                id: 'L031'
-            },
-            {
-                coordinate: [41.2180, 69.2180],
-                title: 'Sergeli - 3',
-                id: 'L032'
-            },
-            {
-                coordinate: [41.2450, 69.2350],
-                title: 'Sergeli - 4',
-                id: 'L033'
-            },
-            {
-                coordinate: [41.2320, 69.2550],
-                title: 'Sergeli - 5',
-                id: 'L034'
-            },
-            {
-                coordinate: [41.3150, 69.4280],
-                title: 'Yashnobod - 1',
-                id: 'L035'
-            },
-            {
-                coordinate: [41.3050, 69.4150],
-                title: 'Yashnobod - 2',
-                id: 'L036'
-            },
-            {
-                coordinate: [41.3250, 69.4380],
-                title: 'Yashnobod - 3',
-                id: 'L037'
-            },
-            {
-                coordinate: [41.2980, 69.4050],
-                title: 'Yashnobod - 4',
-                id: 'L038'
-            },
-            {
-                coordinate: [41.3180, 69.4450],
-                title: 'Yashnobod - 5',
-                id: 'L039'
-            },
-            {
-                coordinate: [41.3780, 69.3350],
-                title: 'Mirzo Ulugbek - 1',
-                id: 'L040'
-            },
-            {
-                coordinate: [41.3580, 69.3580],
-                title: 'Mirzo Ulugbek - 2',
-                id: 'L041'
-            },
-            {
-                coordinate: [41.3680, 69.3450],
-                title: 'Mirzo Ulugbek - 3',
-                id: 'L042'
-            },
-            {
-                coordinate: [41.3480, 69.3650],
-                title: 'Mirzo Ulugbek - 4',
-                id: 'L043'
-            },
-            {
-                coordinate: [41.3850, 69.3280],
-                title: 'Mirzo Ulugbek - 5',
-                id: 'L044'
-            },
-            {
-                coordinate: [41.3420, 69.6180],
-                title: 'Yunusobod - 2',
-                id: 'L045'
-            },
-            {
-                coordinate: [41.3550, 69.5850],
-                title: 'Yunusobod - 3',
-                id: 'L046'
-            },
-            {
-                coordinate: [41.3280, 69.6050],
-                title: 'Yunusobod - 4',
-                id: 'L047'
-            },
-            {
-                coordinate: [41.3380, 69.5780],
-                title: 'Yunusobod - 5',
-                id: 'L048'
-            },
-            {
-                coordinate: [41.3650, 69.6120],
-                title: 'Yunusobod - 6',
-                id: 'L049'
-            },
-            {
-                coordinate: [41.4050, 69.2550],
-                title: 'Uchtepa - 2',
-                id: 'L050'
-            },
-            {
-                coordinate: [41.3880, 69.2480],
-                title: 'Uchtepa - 3',
-                id: 'L051'
-            },
-            {
-                coordinate: [41.4120, 69.2380],
-                title: 'Uchtepa - 4',
-                id: 'L052'
-            },
-            {
-                coordinate: [41.3950, 69.2650],
-                title: 'Uchtepa - 5',
-                id: 'L053'
-            },
-            {
-                coordinate: [41.4180, 69.2420],
-                title: 'Uchtepa - 6',
-                id: 'L054'
-            },
-            {
-                coordinate: [41.3950, 69.2180],
-                title: 'Olmazor - 2',
-                id: 'L055'
-            },
-            {
-                coordinate: [41.3780, 69.2250],
-                title: 'Olmazor - 3',
-                id: 'L056'
-            },
-            {
-                coordinate: [41.4020, 69.2320],
-                title: 'Olmazor - 4',
-                id: 'L057'
-            },
-            {
-                coordinate: [41.3820, 69.2150],
-                title: 'Olmazor - 5',
-                id: 'L058'
-            },
-            {
-                coordinate: [41.3920, 69.2420],
-                title: 'Olmazor - 6',
-                id: 'L059'
-            },
-            {
-                coordinate: [41.3750, 69.2980],
-                title: 'Chilonzor - 7',
-                id: 'L060'
-            },
-            {
-                coordinate: [41.3450, 69.3050],
-                title: 'Chilonzor - 8',
-                id: 'L061'
-            },
-            {
-                coordinate: [41.3320, 69.2950],
-                title: 'Chilonzor - 9',
-                id: 'L062'
-            },
-            {
-                coordinate: [41.3520, 69.3150],
-                title: 'Shaykhontohur - 6',
-                id: 'L063'
-            },
-            {
-                coordinate: [41.3780, 69.3280],
-                title: 'Shaykhontohur - 7',
-                id: 'L064'
-            },
-            {
-                coordinate: [41.3420, 69.3850],
-                title: 'Mirobod - 6',
-                id: 'L065'
-            },
-            {
-                coordinate: [41.3050, 69.3820],
-                title: 'Mirobod - 7',
-                id: 'L066'
-            },
-            {
-                coordinate: [41.3180, 69.4120],
-                title: 'Yashnobod - 6',
-                id: 'L067'
-            },
-            {
-                coordinate: [41.3320, 69.4250],
-                title: 'Yashnobod - 7',
-                id: 'L068'
-            },
-            {
-                coordinate: [41.2880, 69.3950],
-                title: 'Yashnobod - 8',
-                id: 'L069'
-            },
-            {
-                coordinate: [41.3850, 69.3580],
-                title: 'Mirzo Ulugbek - 6',
-                id: 'L070'
-            },
-            {
-                coordinate: [41.3720, 69.3720],
-                title: 'Mirzo Ulugbek - 7',
-                id: 'L071'
-            },
-            {
-                coordinate: [41.3620, 69.3820],
-                title: 'Mirzo Ulugbek - 8',
-                id: 'L072'
-            },
-            {
-                coordinate: [41.3520, 69.5920],
-                title: 'Yunusobod - 7',
-                id: 'L073'
-            },
-            {
-                coordinate: [41.3480, 69.6250],
-                title: 'Yunusobod - 8',
-                id: 'L074'
-            },
-            {
-                coordinate: [41.3180, 69.5880],
-                title: 'Yunusobod - 9',
-                id: 'L075'
-            },
-            {
-                coordinate: [41.2950, 69.3150],
-                title: 'Yakkasaray - 6',
-                id: 'L076'
-            },
-            {
-                coordinate: [41.2820, 69.3480],
-                title: 'Yakkasaray - 7',
-                id: 'L077'
-            },
-            {
-                coordinate: [41.2680, 69.3250],
-                title: 'Bektemir - 6',
-                id: 'L078'
-            },
-            {
-                coordinate: [41.2450, 69.3050],
-                title: 'Bektemir - 7',
-                id: 'L079'
-            },
-            {
-                coordinate: [41.2180, 69.2380],
-                title: 'Sergeli - 6',
-                id: 'L080'
-            },
-            {
-                coordinate: [41.2520, 69.2620],
-                title: 'Sergeli - 7',
-                id: 'L081'
-            },
-            {
-                coordinate: [41.3850, 69.2850],
-                title: 'Olmazor - 7',
-                id: 'L082'
-            },
-            {
-                coordinate: [41.4080, 69.2720],
-                title: 'Uchtepa - 7',
-                id: 'L083'
-            },
-            {
-                coordinate: [41.3680, 69.3150],
-                title: 'Shaykhontohur - 8',
-                id: 'L084'
-            },
-            {
-                coordinate: [41.3220, 69.4520],
-                title: 'Yashnobod - 9',
-                id: 'L085'
-            },
-            {
-                coordinate: [41.3950, 69.3480],
-                title: 'Mirzo Ulugbek - 9',
-                id: 'L086'
-            },
-            {
-                coordinate: [41.3380, 69.5650],
-                title: 'Yunusobod - 10',
-                id: 'L087'
-            },
-            {
-                coordinate: [41.3050, 69.2980],
-                title: 'Yakkasaray - 8',
-                id: 'L088'
-            },
-            {
-                coordinate: [41.2380, 69.2480],
-                title: 'Sergeli - 8',
-                id: 'L089'
-            },
-            {
-                coordinate: [41.3750, 69.3880],
-                title: 'Mirzo Ulugbek - 10',
-                id: 'L090'
-            }
-        ];
-        
-        ymaps.ready(function() {
-            // Initialize map centered on Tashkent
-            var map = new ymaps.Map('map', {
-                center: [41.3775, 69.4469], // Tashkent coordinates
-                zoom: 11,
-                controls: ['zoomControl', 'fullscreenControl', 'geolocationControl']
-            });
+        let yandexMap = null; // Store map instance globally
 
-            // Add placemarks for each location
-            coordinates.forEach(function(location) {
-                var placemark = new ymaps.Placemark(
-                    location.coordinate,
-                    {
-                        balloonContentHeader: '<strong>' + location.title + '</strong>',
-                        balloonContentBody: 'Location ID: ' + location.id + '<br>Coordinates: ' + location.coordinate.join(', '),
-                        balloonContentFooter: '<em>Delivery Point</em>',
-                        hintContent: location.title + ' (' + location.id + ')'
-                    },
-                    {
-                        preset: 'islands#redDeliveryIcon',
-                        iconColor: '#764ba2'
-                    }
-                );
+        // Initialize map function
+        function initializeMap(locations) {
+            ymaps.ready(function() {
+                // Clear existing map if it exists
+                if (yandexMap) {
+                    yandexMap.destroy();
+                }
+
+                // Initialize map centered on Tashkent
+                yandexMap = new ymaps.Map('map', {
+                    center: [41.3775, 69.4469], // Tashkent coordinates
+                    zoom: 11,
+                    controls: ['zoomControl', 'fullscreenControl', 'geolocationControl']
+                });
+
+                // Check if there are locations to display
+                if (!locations || locations.length === 0) {
+                    console.log('No locations to display');
+                    return;
+                }
+
+                // Add placemarks for each location
+                locations.forEach(function(location) {
+                    var placemark = new ymaps.Placemark(
+                        location.coordinate,
+                        {
+                            balloonContentHeader: '<strong>' + location.address + '</strong>',
+                            balloonContentBody: 'ID: ' + location.id + '<br>Координаты: ' + location.coordinate.join(', ') + '<br>Получатель: ' + location.reciever + '<br>Товар: ' + location.product,
+                            balloonContentFooter: '<em>Точка доставки</em>',
+                            hintContent: location.address + ' (' + location.id + ')'
+                        },
+                        {
+                            preset: 'islands#redDeliveryIcon',
+                            iconColor: '#764ba2'
+                        }
+                    );
+                    
+                    yandexMap.geoObjects.add(placemark);
+                });
+
+                // Auto-fit map to show all placemarks if there are any
+                if (yandexMap.geoObjects.getLength() > 0) {
+                    yandexMap.setBounds(yandexMap.geoObjects.getBounds(), {
+                        checkZoomRange: true,
+                        zoomMargin: 50
+                    });
+                }
+            });
+        }
+
+        // Fetch locations from API
+        async function getLocations() {
+            const date = document.getElementById('delivery-date').value || '';
+            const time = document.getElementById('delivery-time').value || '';
+            const status = document.getElementById('delivery-status').value || 'incomplete';
+
+            // Build query string
+            const params = new URLSearchParams();
+            if (date) params.append('date', date);
+            if (time) params.append('time', time);
+            params.append('status', status);
+
+            try {
+                const response = await fetch('/delivery-map/locations?' + params.toString());
+                const data = await response.json();
                 
-                map.geoObjects.add(placemark);
-            });
+                console.log('Fetched locations:', data);
+                
+                // Initialize map with fetched locations
+                initializeMap(data.locations);
+            } catch (error) {
+                console.error('Error fetching locations:', error);
+                alert('Ошибка при загрузке данных. Проверьте консоль для деталей.');
+            }
+        }
 
-            // Auto-fit map to show all placemarks
-            map.setBounds(map.geoObjects.getBounds(), {
-                checkZoomRange: true,
-                zoomMargin: 50
-            });
+        // Load locations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            getLocations();
         });
+
+        // Search button click handler
+        document.getElementById('search-button').addEventListener('click', getLocations);
     </script>
 </body>
 </html>
