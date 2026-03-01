@@ -1,9 +1,10 @@
 import { google } from 'googleapis';
+import { GoogleAuth } from 'google-auth-library';
 
 export class GoogleSheetsConfig {
   private static sheets = google.sheets('v4');
 
-  static async getAuth() {
+  static async getAuth(): Promise<GoogleAuth> {
     // Option 1: Service Account (Recommended for production)
     const auth = new google.auth.GoogleAuth({
       keyFile: process.env.GOOGLE_APPLICATION_CREDENTIALS, // Path to your service account JSON
