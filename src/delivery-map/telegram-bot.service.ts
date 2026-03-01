@@ -135,7 +135,8 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
   async sendDeliveryForm(orderId: string, phoneNumber: string, coordinates: string) {
     try {
       const chatId = TelegramConfig.getChatId();
-      let formattedPhoneNumber = phoneNumber.replace('+', '');
+      // Convert to string in case it's a number
+      let formattedPhoneNumber = String(phoneNumber).replace('+', '');
       if (formattedPhoneNumber.length === 9) {
         formattedPhoneNumber = '998' + formattedPhoneNumber;
       }
