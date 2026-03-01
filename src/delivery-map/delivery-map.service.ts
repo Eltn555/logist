@@ -6,67 +6,14 @@ import {
   Order,
 } from './interfaces/delivery-map.interface';
 import { GoogleSheetsConfig } from './config/google-sheets.config';
+import { SendFormDto } from './dto/send-form.dto';
+import { TelegramBotService } from './telegram-bot.service';
 
 @Injectable()
 export class DeliveryMapService {
   private readonly logger = new Logger(DeliveryMapService.name);
-  private readonly mockLocations: Order[] = [
-    {
-      coordinate: [41.3316, 69.5984],
-      address: 'Yunusobod',
-      id: 'L001',
-      status: 'incomplete',
-      date: '2026-02-28',
-      time: '09:00',
-      client: 'John Doe',
-      reciever: '+998901234567',
-      product: 'Product 1',
-    },
-    {
-      coordinate: [41.3698, 69.6047],
-      address: 'Chilonzor',
-      id: 'L002',
-      status: 'completed',
-      date: '2026-02-28',
-      time: '10:08',
-      client: 'Jane Doe',
-      reciever: '+998901234568',
-      product: 'Product 2',
-    },
-    {
-      coordinate: [41.3861, 69.2389],
-      address: 'Olmazor',
-      id: 'L003',
-      status: 'incomplete',
-      date: '2026-02-28',
-      time: '11:11',
-      client: 'John Doe',
-      reciever: '+998901234569',
-      product: 'Product 3',
-    },
-    {
-      coordinate: [41.3947, 69.2361],
-      address: 'Uchtepa',
-      id: 'L004',
-      status: 'completed',
-      date: '2026-02-28',
-      time: '12:15',
-      client: 'John Doe',
-      reciever: '+998901234570',
-      product: 'Product 4',
-    },
-    {
-      coordinate: [41.3425, 69.2850],
-      address: 'Chilonzor - 2',
-      id: 'L005',
-      status: 'incomplete',
-      date: '2026-02-28',
-      time: '13:20',
-      client: 'John Doe',
-      reciever: '+998901234571',
-      product: 'Product 5',
-    }
-  ];
+
+  constructor(private readonly telegramBotService: TelegramBotService) {}
 
   async getLocations(dto: GetLocationsDto): Promise<LocationsResponse> {
     const { date, time, status = 'incomplete' } = dto;
@@ -129,6 +76,26 @@ export class DeliveryMapService {
       allIncompleteDeliveries: sheetLocations.filter(loc => loc.status === 'incomplete').length,
       locations: filteredLocations,
     };
+  }
+
+  /**
+   * Sends a form to the API
+   * @param dto - SendFormDto
+   * @returns void
+   */
+  async sendForm(dto: SendFormDto): Promise<void> {
+    const { orderId, phoneNumber, coordinates } = dto;
+
+    try {
+      await this.telegramBotService.sendDeliveryForm(
+        orderId,
+        phoneNumber,
+        coordinates,
+      );
+    } catch (error) {
+      this.logger.error('Error sending form to Telegram:', error);
+      throw error;
+    }
   }
 
   /**

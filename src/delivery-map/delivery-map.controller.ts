@@ -1,9 +1,10 @@
-import { Controller, Get, Query, Res } from '@nestjs/common';
+import { Controller, Get, Post, Query, Body, Res } from '@nestjs/common';
 import { Response } from 'express';
 import { join } from 'path';
 import { readFileSync } from 'fs';
 import { DeliveryMapService } from './delivery-map.service';
 import { GetLocationsDto } from './dto/get-locations.dto';
+import { SendFormDto } from './dto/send-form.dto';
 
 @Controller('delivery-map')
 export class DeliveryMapController {
@@ -24,5 +25,14 @@ export class DeliveryMapController {
   @Get('google-sheets')
   getGoogleSheetsTable() {
     return this.deliveryMapService.getGoogleSheetsTable();
+  }
+
+  @Post('send-form')
+  async sendForm(@Body() dto: SendFormDto) {
+    await this.deliveryMapService.sendForm(dto);
+    return {
+      success: true,
+      message: 'Delivery form sent to Telegram successfully',
+    };
   }
 }
