@@ -1,8 +1,8 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { TelegramConfig } from './config/telegram.config';
 
 @Injectable()
-export class TelegramBotService implements OnModuleInit {
+export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(TelegramBotService.name);
   private bot: any;
 
@@ -20,10 +20,39 @@ export class TelegramBotService implements OnModuleInit {
       const TelegramBot = require('node-telegram-bot-api');
       this.bot = new TelegramBot(token, { polling: true });
 
+      // Handle polling errors
+      this.bot.on('polling_error', (error: any) => {
+        this.logger.error('Telegram bot polling error:', error.message);
+      });
+
       this.logger.log('Telegram bot listener started');
       this.setupMessageHandlers();
     } catch (error) {
       this.logger.error('Failed to initialize Telegram bot:', error);
+    }
+  }
+
+  async onModuleDestroy() {
+    try {
+      if (this.bot) {
+        this.logger.log('Stopping Telegram bot polling...');
+        
+        // Stop polling to prevent multiple listeners
+        await this.bot.stopPolling();
+        
+        // Remove all listeners
+        this.bot.removeAllListeners();
+        
+        // Close the bot connection
+        if (this.bot.close) {
+          await this.bot.close();
+        }
+        
+        this.logger.log('Telegram bot stopped successfully');
+        this.bot = null;
+      }
+    } catch (error) {
+      this.logger.error('Error stopping Telegram bot:', error);
     }
   }
 
