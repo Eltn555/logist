@@ -111,8 +111,6 @@ export class TelegramBotService implements OnModuleInit {
         formattedPhoneNumber = '998' + formattedPhoneNumber;
       }
       formattedPhoneNumber = formattedPhoneNumber.replace(/\s/g, '');
-      formattedPhoneNumber = formattedPhoneNumber.replace(/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5');
-
       // Format the delivery message
       const message = `Доставка от "LETÕ" - ${orderId}
 
