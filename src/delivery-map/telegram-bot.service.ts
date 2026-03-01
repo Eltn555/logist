@@ -106,6 +106,12 @@ export class TelegramBotService implements OnModuleInit {
   async sendDeliveryForm(orderId: string, phoneNumber: string, coordinates: string) {
     try {
       const chatId = TelegramConfig.getChatId();
+      let formattedPhoneNumber = phoneNumber.replace('+', '');
+      if (formattedPhoneNumber.length === 9) {
+        formattedPhoneNumber = '998' + formattedPhoneNumber;
+      }
+      formattedPhoneNumber = formattedPhoneNumber.replace(/\s/g, '');
+      formattedPhoneNumber = formattedPhoneNumber.replace(/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5');
 
       // Format the delivery message
       const message = `Доставка от "LETÕ" - ${orderId}
@@ -116,7 +122,7 @@ export class TelegramBotService implements OnModuleInit {
 💰 Оплата по кредиту
 
 📱 Номер клиента:
-${phoneNumber}
++${formattedPhoneNumber}
 
 Точка Б: локация
 
