@@ -20,6 +20,7 @@ export interface LocationsResponse {
   allCompletedDeliveries: number;
   allIncompleteDeliveries: number;
   locations: Order[];
+  deliveries: Order[];
 }
 
 export type DeliveryStatus = 'incomplete' | 'completed' | 'all';

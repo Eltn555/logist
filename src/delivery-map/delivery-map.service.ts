@@ -65,6 +65,9 @@ export class DeliveryMapService {
       });
     }
 
+    const locationsWithCoordinates = filteredLocations.filter(loc => loc.coordinate[0] !== 0 && loc.coordinate[1] !== 0);
+    const locationsWithoutCoordinates = filteredLocations.filter(loc => loc.coordinate[0] === 0 && loc.coordinate[1] === 0);
+
     return {
       success: true,
       date: filterDate,
@@ -74,7 +77,8 @@ export class DeliveryMapService {
       allDeliveries: sheetLocations.length,
       allCompletedDeliveries: sheetLocations.filter(loc => loc.status === 'completed').length,
       allIncompleteDeliveries: sheetLocations.filter(loc => loc.status === 'incomplete').length,
-      locations: filteredLocations,
+      locations: locationsWithCoordinates,
+      deliveries: locationsWithoutCoordinates,
     };
   }
 
@@ -131,12 +135,10 @@ export class DeliveryMapService {
           try {
             // Check if required fields are not empty
             // row[24] = coordinate, row[12] = address, row[11] = receiver
-            const hasCoordinate = row[24] && row[24].trim() !== '';
-            const hasAddress = row[12] && row[12].trim() !== '';
             const hasReceiver = row[11] && row[11].trim() !== '';
 
             // Skip this row if any required field is empty
-            if (!hasCoordinate || !hasAddress || !hasReceiver) {
+            if (!hasReceiver) {
               return null;
             }
 
@@ -168,14 +170,16 @@ export class DeliveryMapService {
               }
             }
 
+            const status = row[21] == 'FALSE' || row[21] == 'false' || row[21] == '' ? 'incomplete' : 'completed';
+
             return {
               id: row[0] || ``,
               coordinate: coordinate,
               address: row[12] || '',
-              status: row[21] == 'FALSE' ? 'incomplete' : 'completed', // boolean value
+              status: status, // boolean value
               date: date || '',
               time: row[5] || '',
-              client: row[8] + ' ' + row[10] || '',
+              client: row[8] + ' Тел:' + row[10] || '',
               reciever: row[11] || '',
               product: row[7] + ' - ' + row[15] + 'шт' || '',
             };
