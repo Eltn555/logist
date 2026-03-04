@@ -591,11 +591,49 @@
         // Store placemarks for click interactions
         let placemarks = [];
 
+        // Sort by date and time
+        function sortByDateTime(items) {
+            if (!items || items.length === 0) return items;
+            
+            return [...items].sort((a, b) => {
+                // Parse dates (assuming format DD.MM.YYYY or YYYY-MM-DD)
+                const parseDate = (dateStr) => {
+                    if (!dateStr) return new Date(0);
+                    if (dateStr.includes('.')) {
+                        const [day, month, year] = dateStr.split('.');
+                        return new Date(year, month - 1, day);
+                    }
+                    return new Date(dateStr);
+                };
+                
+                // Parse time (assuming format HH:MM or HH:MM:SS)
+                const parseTime = (timeStr) => {
+                    if (!timeStr) return 0;
+                    const parts = timeStr.split(':');
+                    return (parseInt(parts[0]) || 0) * 60 + (parseInt(parts[1]) || 0);
+                };
+                
+                const dateA = parseDate(a.date);
+                const dateB = parseDate(b.date);
+                
+                if (dateA.getTime() !== dateB.getTime()) {
+                    return dateA - dateB;
+                }
+                
+                return parseTime(a.time) - parseTime(b.time);
+            });
+        }
+
         // Render delivery cards
         function renderDeliveryCards(locations, deliveries) {
             const cardsContainer = document.getElementById('delivery-cards');
-            const hasLocations = locations && locations.length > 0;
-            const hasDeliveries = deliveries && deliveries.length > 0;
+            
+            // Sort both arrays by date and time
+            const sortedLocations = sortByDateTime(locations);
+            const sortedDeliveries = sortByDateTime(deliveries);
+            
+            const hasLocations = sortedLocations && sortedLocations.length > 0;
+            const hasDeliveries = sortedDeliveries && sortedDeliveries.length > 0;
             
             if (!hasLocations && !hasDeliveries) {
                 cardsContainer.innerHTML = '<div class="no-cards-message">📭 Нет доставок для выбранных параметров</div>';
@@ -612,8 +650,8 @@
 
             // Render locations (with coordinates)
             if (hasLocations) {
-                html += `<div class="cards-section-title">📍 На карте (${locations.length})</div>`;
-                html += locations.map((location, index) => `
+                html += `<div class="cards-section-title">📍 На карте (${sortedLocations.length})</div>`;
+                html += sortedLocations.map((location, index) => `
                     <div class="delivery-card ${getStatusClass(location.status)}" data-index="${index}" data-coords="${location.coordinate.join(',')}">
                         <div class="delivery-card-header">
                             <span class="delivery-card-id">#${location.id}</span>
@@ -641,8 +679,8 @@
 
             // Render deliveries (without coordinates)
             if (hasDeliveries) {
-                html += `<div class="cards-section-title no-coords">📭 Без координат (${deliveries.length})</div>`;
-                html += deliveries.map((delivery) => `
+                html += `<div class="cards-section-title no-coords">📭 Без координат (${sortedDeliveries.length})</div>`;
+                html += sortedDeliveries.map((delivery) => `
                     <div class="delivery-card no-coordinates ${getStatusClass(delivery.status)}">
                         <div class="delivery-card-header">
                             <span class="delivery-card-id">#${delivery.id}</span>
@@ -695,6 +733,9 @@
             // Render cards first
             renderDeliveryCards(locations, deliveries);
 
+            // Sort locations to match card order
+            const sortedLocations = sortByDateTime(locations);
+
             ymaps.ready(function() {
                 // Clear existing map and placemarks
                 if (yandexMap) {
@@ -704,7 +745,7 @@
                 placemarks = [];
 
                 // Check if there are locations to display
-                if (!locations || locations.length === 0) {
+                if (!sortedLocations || sortedLocations.length === 0) {
                     console.log('No locations to display');
                     return;
                 }
@@ -721,7 +762,7 @@
                 });
 
                 // Add placemarks for each location
-                locations.forEach(function(location, index) {
+                sortedLocations.forEach(function(location, index) {
                     var placemark = new ymaps.Placemark(
                         location.coordinate,
                         {
