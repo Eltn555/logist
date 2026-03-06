@@ -145,7 +145,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
       const message = `Доставка от "LETÕ" - ${orderId}
 
 📞 Номер ресторана:
-+998 99 070 22 77
++998 77 101 45 54
 
 💰 Оплата по кредиту
 
