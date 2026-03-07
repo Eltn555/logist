@@ -38,8 +38,8 @@ export class DeliveryMapService {
 
     // Filter by time if provided
     // sample time: 08:00-09:00
-    // accepts: 8:00, 8:01, 8:59
-    // not accepts: 9:00, 10:00, 10:01, 10:30, 12:00, etc.
+    // accepts: 8:00, 8:01, 8:59, 9:00, 9:30, 9:59 (2 hours from start)
+    // not accepts: 10:00, 10:01, 10:30, 12:00, etc.
     if (time && time !== 'all') {
       filteredLocations = filteredLocations.filter((loc) => {
         if (!loc.time) return false;
@@ -59,9 +59,9 @@ export class DeliveryMapService {
         const locationTimeStr = loc.time.trim().split(':')[0];
         const locationHour = parseInt(locationTimeStr, 10);
 
-        // Check if location hour matches the start hour of the range
-        // This means 08:00-09:00 will match 8:00, 8:30, 8:59 but NOT 9:00
-        return locationHour === startHour;
+        // Check if location hour is within 2 hours from start hour
+        // This means 08:00-09:00 will match 8:00, 8:30, 9:00, 9:59 but NOT 10:00
+        return locationHour >= startHour && locationHour < startHour + 2;
       });
     }
 
