@@ -767,9 +767,9 @@
                         location.coordinate,
                         {
                             balloonContentHeader: '<strong>' + location.address + '</strong>',
-                            balloonContentBody: 'ID: ' + location.id + '<br>Координаты: ' + location.coordinate.join(', ') + '<br>Получатель: ' + location.reciever + '<br>Товар: ' + location.product,
+                            balloonContentBody: 'ID: ' + location.id + ' Время: ' + location.time + '<br>Координаты: ' + location.coordinate.join(', ') + '<br>Получатель: ' + location.reciever + '<br>Товар: ' + location.product,
                             balloonContentFooter: '<em>Точка доставки</em>',
-                            hintContent: location.address + ' (' + location.id + ')'
+                            hintContent: location.address + ' (' + location.id + ' ' + location.time + ')'
                         },
                         {
                             preset: 'islands#redDeliveryIcon',
