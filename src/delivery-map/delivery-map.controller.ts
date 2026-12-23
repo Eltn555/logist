@@ -13,7 +13,11 @@ export class DeliveryMapController {
   @Get()
   getMap(@Res() res: Response) {
     const htmlPath = join(__dirname, 'delivery-map.html');
-    const html = readFileSync(htmlPath, 'utf-8');
+    const apiKey = encodeURIComponent(process.env.YANDEX_MAPS_API_KEY ?? '');
+    const html = readFileSync(htmlPath, 'utf-8').replace(
+      '__YANDEX_MAPS_API_KEY__',
+      apiKey,
+    );
     res.type('text/html').send(html);
   }
 
